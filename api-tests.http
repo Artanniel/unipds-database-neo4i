@@ -1,0 +1,328 @@
+### Order System Neo4j - API Tests
+### Base URL
+@baseUrl = http://localhost:8080/api
+
+###############################################################################
+### USERS
+###############################################################################
+
+### 1. Criar Usuário - João Silva
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "João Silva",
+  "email": "joao@email.com"
+}
+
+### 2. Criar Usuário - Maria Santos
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Maria Santos",
+  "email": "maria@email.com"
+}
+
+### 3. Criar Usuário - Pedro Oliveira
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Pedro Oliveira",
+  "email": "pedro@email.com"
+}
+
+### 4. Listar todos os usuários
+GET {{baseUrl}}/users
+
+### 5. Buscar usuário por ID
+GET {{baseUrl}}/users/0
+
+### 6. Buscar usuário por email
+GET {{baseUrl}}/users/email/joao@email.com
+
+### 7. Buscar usuário com pedidos
+GET {{baseUrl}}/users/0/with-orders
+
+### 8. Atualizar usuário
+PUT {{baseUrl}}/users/0
+Content-Type: application/json
+
+{
+  "name": "João Silva Atualizado",
+  "email": "joao@email.com"
+}
+
+###############################################################################
+### PRODUCTS
+###############################################################################
+
+### 9. Criar Produto - Notebook
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "name": "Notebook Dell Inspiron 15",
+  "price": 3500.00,
+  "stock": 15
+}
+
+### 10. Criar Produto - Mouse
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "name": "Mouse Logitech MX Master 3",
+  "price": 350.00,
+  "stock": 50
+}
+
+### 11. Criar Produto - Teclado
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "name": "Teclado Mecânico Keychron K2",
+  "price": 650.00,
+  "stock": 30
+}
+
+### 12. Criar Produto - Monitor
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "name": "Monitor LG 27 4K",
+  "price": 2200.00,
+  "stock": 20
+}
+
+### 13. Criar Produto - Webcam
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "name": "Webcam Logitech C920",
+  "price": 450.00,
+  "stock": 25
+}
+
+### 14. Listar todos os produtos
+GET {{baseUrl}}/products
+
+### 15. Buscar produto por ID
+GET {{baseUrl}}/products/0
+
+### 16. Buscar produtos por nome
+GET {{baseUrl}}/products/search?name=Notebook
+
+### 17. Atualizar produto
+PUT {{baseUrl}}/products/0
+Content-Type: application/json
+
+{
+  "name": "Notebook Dell Inspiron 15 (Atualizado)",
+  "price": 3400.00,
+  "stock": 12
+}
+
+### 18. Produtos em estoque baixo (threshold = 10)
+GET {{baseUrl}}/products/low-stock?threshold=10
+
+###############################################################################
+### ORDERS
+###############################################################################
+
+### 19. Criar Pedido - João compra Notebook e Mouse
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "userId": 0,
+  "items": [
+    {
+      "productId": 0,
+      "quantity": 1
+    },
+    {
+      "productId": 1,
+      "quantity": 1
+    }
+  ]
+}
+
+### 20. Criar Pedido - Maria compra Monitor e Webcam
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "items": [
+    {
+      "productId": 3,
+      "quantity": 1
+    },
+    {
+      "productId": 4,
+      "quantity": 1
+    }
+  ]
+}
+
+### 21. Criar Pedido - Pedro compra Teclado
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "userId": 2,
+  "items": [
+    {
+      "productId": 2,
+      "quantity": 2
+    }
+  ]
+}
+
+### 22. Listar todos os pedidos
+GET {{baseUrl}}/orders
+
+### 23. Buscar pedido por ID
+GET {{baseUrl}}/orders/0
+
+### 24. Buscar pedidos de um usuário
+GET {{baseUrl}}/orders/user/0
+
+### 25. Buscar pedidos por status - CREATED
+GET {{baseUrl}}/orders/status/CREATED
+
+### 26. Buscar pedidos por status - PAID
+GET {{baseUrl}}/orders/status/PAID
+
+### 27. Marcar pedido como pago
+POST {{baseUrl}}/orders/0/pay
+
+### 28. Cancelar pedido
+POST {{baseUrl}}/orders/1/cancel
+
+### 29. Atualizar status do pedido
+PATCH {{baseUrl}}/orders/2/status?status=PAID
+
+###############################################################################
+### ANALYTICS - PRODUCTS
+###############################################################################
+
+### 30. Produtos mais vendidos (top 10)
+GET {{baseUrl}}/products/top-selling?limit=10
+
+### 31. Produtos com maior receita (top 10)
+GET {{baseUrl}}/products/top-revenue?limit=10
+
+### 32. Produtos frequentemente comprados juntos com Notebook
+GET {{baseUrl}}/products/0/frequently-bought-together?limit=5
+
+### 33. Recomendações de produtos para João
+GET {{baseUrl}}/products/recommendations?userId=0&limit=10
+
+###############################################################################
+### ANALYTICS - USERS
+###############################################################################
+
+### 34. Usuários que compraram Notebook
+GET {{baseUrl}}/users/by-product/0
+
+### 35. Usuários similares ao João (mínimo 2 produtos em comum)
+GET {{baseUrl}}/users/0/similar?minCommonProducts=2
+
+###############################################################################
+### ANALYTICS - ORDERS
+###############################################################################
+
+### 36. Valor médio de pedidos por usuário
+GET {{baseUrl}}/orders/analytics/average-value
+
+### 37. Pedidos de alto valor (mínimo R$ 1000)
+GET {{baseUrl}}/orders/high-value?minTotal=1000
+
+### 38. Estatísticas de vendas por status
+GET {{baseUrl}}/orders/analytics/sales-by-status
+
+### 39. Clientes VIP (mínimo 2 pedidos)
+GET {{baseUrl}}/orders/analytics/vip-customers?minOrders=2
+
+### 40. Carrinhos abandonados (mais de 24 horas)
+GET {{baseUrl}}/orders/abandoned-carts?hours=24
+
+### 41. Produtos mais vendidos em período
+# Formato: yyyy-MM-dd'T'HH:mm:ss
+GET {{baseUrl}}/orders/analytics/top-selling-period?startDate=2025-01-01T00:00:00&endDate=2025-12-31T23:59:59&limit=10
+
+###############################################################################
+### DELETE OPERATIONS (Use com cuidado!)
+###############################################################################
+
+### 42. Deletar produto (apenas se não tiver pedidos associados)
+# DELETE {{baseUrl}}/products/5
+
+### 43. Deletar pedido (apenas se status = CREATED)
+# DELETE {{baseUrl}}/orders/3
+
+### 44. Deletar usuário
+# DELETE {{baseUrl}}/users/5
+
+###############################################################################
+### EDGE CASES E VALIDAÇÕES
+###############################################################################
+
+### 45. Criar usuário com email duplicado (deve falhar)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Teste Duplicado",
+  "email": "joao@email.com"
+}
+
+### 46. Criar pedido com produto inexistente (deve falhar)
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "userId": 0,
+  "items": [
+    {
+      "productId": 999,
+      "quantity": 1
+    }
+  ]
+}
+
+### 47. Criar pedido com estoque insuficiente (deve falhar se estoque < quantity)
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "userId": 0,
+  "items": [
+    {
+      "productId": 0,
+      "quantity": 100
+    }
+  ]
+}
+
+### 48. Cancelar pedido já pago (deve falhar)
+# POST {{baseUrl}}/orders/0/cancel
+
+###############################################################################
+### TESTES COMPLETOS - FLUXO DE USO
+###############################################################################
+
+### FLUXO 1: Criar usuário, produtos e pedido completo
+### Executar na ordem: 1, 9, 10, 19, 27
+
+### FLUXO 2: Análise de vendas
+### Executar: 30, 31, 36, 38, 39
+
+### FLUXO 3: Sistema de recomendação
+### Executar: 32, 33, 35
